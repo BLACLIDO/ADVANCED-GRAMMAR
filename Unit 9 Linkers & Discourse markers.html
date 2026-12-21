@@ -140,6 +140,18 @@
       transition: width 0.35s ease;
     }
 
+
+    .pdf-export-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+      flex: 0 0 auto; padding: .72rem 1rem; border: 1px solid #93c5fd;
+      border-radius: 11px; background: #dbeafe; color: #1e40af;
+      font: 800 .92rem 'Segoe UI', Roboto, sans-serif; cursor: pointer;
+      transition: background .18s ease, border-color .18s ease;
+      white-space: nowrap;
+    }
+    .pdf-export-btn:hover { background: #bfdbfe; border-color: #60a5fa; }
+    .pdf-export-btn svg { width: 18px; height: 18px; }
+
     @media (max-width: 640px) {
       .header-inner { justify-content: center; }
       .header-text { text-align: center; flex-basis: 100%; }
@@ -910,6 +922,42 @@
     @media (max-width: 720px) {
       .results-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
+
+    .submission-receipt {
+      margin-top: 1.8rem; padding: 1.35rem 1.5rem; border: 2px solid #c4b5fd;
+      border-radius: 14px; background: linear-gradient(135deg,#faf5ff,#f8fafc);
+      break-inside: avoid; page-break-inside: avoid;
+    }
+    .submission-receipt h3 { margin: 0 0 1rem; color: #4c1d95; font-size: 1.2rem; }
+    .receipt-grid { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:.8rem 1.2rem; }
+    .receipt-field { display:flex; flex-direction:column; gap:.25rem; }
+    .receipt-field label { font-size:.78rem; font-weight:900; letter-spacing:.04em; text-transform:uppercase; color:#64748b; }
+    .receipt-field input { width:100%; padding:.55rem .65rem; border:1px solid #c4b5fd; border-radius:8px; font:600 .95rem inherit; color:#1e293b; background:#fff; }
+    .receipt-value { font-weight:800; color:#1e293b; min-height:1.5rem; }
+    .receipt-foot { margin:.9rem 0 0; color:#64748b; font-size:.82rem; }
+    @media print {
+      @page { size: A4; margin: 14mm 13mm; }
+      body { background:#fff !important; color:#111827 !important; overflow:visible !important; }
+      header { box-shadow:none !important; break-after:page !important; page-break-after:always !important; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+      .pdf-export-btn, .task-tags, .slide-tabs, .deck-footer, .action-bar, .btn-row { display:none !important; }
+      .container { max-width:none !important; margin:0 !important; padding:0 !important; }
+      .task-panel { display:block !important; visibility:visible !important; box-shadow:none !important; border:0 !important; padding:0 !important; margin:0 !important; animation:none !important; break-inside:auto !important; }
+      #sec-linkers, #sec-discourse, #results { break-before:page !important; page-break-before:always !important; }
+      .slide-card { display:block !important; visibility:visible !important; animation:none !important; margin:0 0 12px !important; break-inside:avoid !important; page-break-inside:avoid !important; }
+      .grammar-deck { break-inside:auto !important; box-shadow:none !important; }
+      .practice-block { break-inside:auto !important; page-break-inside:auto !important; }
+      .activity-box { break-inside:auto !important; page-break-inside:auto !important; }
+      .subtask-heading, .practice-title, .panel-banner { break-after:avoid !important; page-break-after:avoid !important; }
+      .q-item, .rule-box, .result-card, .submission-receipt { break-inside:avoid !important; page-break-inside:avoid !important; }
+      .word-bank-sticky { position:static !important; box-shadow:none !important; }
+      input, textarea, select, .choice-pills { display:none !important; }
+      .print-answer { display:inline !important; }
+      .results-table-wrap { overflow:visible !important; }
+      .results-table { min-width:0 !important; }
+      .submission-receipt { background:#faf5ff !important; }
+      * { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+    }
+
   </style>
 </head>
 <body>
@@ -921,6 +969,14 @@
         <h1>Linkers & Discourse Markers</h1>
         <div class="author">Blanca Climent Domínguez</div>
       </div>
+      <button type="button" class="pdf-export-btn" onclick="exportFullPDF()" aria-label="Download complete PDF">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        Download PDF
+      </button>
       <div class="header-progress" aria-label="Overall grammar progress">
         <div class="header-progress-top">
           <span>Grammar Average:</span>
@@ -1741,6 +1797,21 @@
         </table>
       </div>
       <p class="results-note">Your results are updated whenever you select <strong>Check Answers</strong> in an activity. Resetting an activity updates its section result in this panel.</p>
+
+      <section class="submission-receipt" aria-label="Student submission receipt">
+        <h3>Student Submission Receipt</h3>
+        <div class="receipt-grid">
+          <div class="receipt-field"><label for="receipt-student">Student Full Name</label><input id="receipt-student" type="text" placeholder="Enter your full name"></div>
+          <div class="receipt-field"><label for="receipt-group">Group / Class</label><input id="receipt-group" type="text" placeholder="Enter your group or class"></div>
+          <div class="receipt-field"><label>Practice 1 — Linkers</label><div class="receipt-value" id="receipt-practice-1">—</div></div>
+          <div class="receipt-field"><label>Practice 2 — Discourse Markers</label><div class="receipt-value" id="receipt-practice-2">—</div></div>
+          <div class="receipt-field"><label>Overall Average</label><div class="receipt-value" id="receipt-average">— / 10</div></div>
+          <div class="receipt-field"><label>Status</label><div class="receipt-value" id="receipt-status">PROVISIONAL</div></div>
+          <div class="receipt-field"><label>Exported</label><div class="receipt-value" id="receipt-exported">—</div></div>
+        </div>
+        <p class="receipt-foot">Keep this document as a record of your completed grammar practice.</p>
+      </section>
+
     </div>
   </div>
 
@@ -2058,7 +2129,53 @@
         }
       });
 
+      updateSubmissionReceipt(average, headerStatus);
       syncScorm(average, completed.length === PRACTICE_IDS.length);
+    }
+
+
+    function updateSubmissionReceipt(average, status) {
+      const p1 = document.getElementById('receipt-practice-1');
+      const p2 = document.getElementById('receipt-practice-2');
+      if (p1) p1.textContent = Object.prototype.hasOwnProperty.call(taskScores, 'practice-1') ? `${taskScores['practice-1'].toFixed(1)} / 10` : '—';
+      if (p2) p2.textContent = Object.prototype.hasOwnProperty.call(taskScores, 'practice-2') ? `${taskScores['practice-2'].toFixed(1)} / 10` : '—';
+      const avg = document.getElementById('receipt-average');
+      const stat = document.getElementById('receipt-status');
+      if (avg) avg.textContent = average === null ? '— / 10' : `${average.toFixed(1)} / 10`;
+      if (stat) stat.textContent = status.toUpperCase();
+    }
+
+    function exportFullPDF() {
+      const stamp = document.getElementById('receipt-exported');
+      if (stamp) stamp.textContent = new Date().toLocaleString();
+      const replacements = [];
+      const addReplacement = (element, value) => {
+        const span = document.createElement('span');
+        span.className = 'print-answer';
+        span.textContent = value || '—';
+        span.style.display = 'none';
+        element.insertAdjacentElement('afterend', span);
+        replacements.push({ element, span });
+      };
+
+      document.querySelectorAll('.task-panel input[type="text"], .task-panel textarea').forEach(el => {
+        addReplacement(el, el.value.trim());
+      });
+      document.querySelectorAll('.task-panel .choice-pills').forEach(group => {
+        const checked = group.querySelector('input[type="radio"]:checked');
+        addReplacement(group, checked ? checked.value : '—');
+      });
+      document.querySelectorAll('.task-panel .receipt-field input').forEach(el => {
+        addReplacement(el, el.value.trim());
+      });
+
+      const cleanup = () => {
+        replacements.forEach(({ span }) => span.remove());
+        window.removeEventListener('afterprint', cleanup);
+      };
+      window.addEventListener('afterprint', cleanup);
+      window.print();
+      setTimeout(cleanup, 1500);
     }
 
     /* Persistence */

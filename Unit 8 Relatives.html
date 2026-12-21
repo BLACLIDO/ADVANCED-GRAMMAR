@@ -952,6 +952,53 @@
     @media (max-width: 720px) {
       .results-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
+
+    /* PDF export button and submission receipt */
+    .pdf-export-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+      flex: 0 0 auto; padding: .72rem 1rem; border: 1.5px solid #93c5fd;
+      border-radius: 11px; background: #dbeafe; color: #1e40af;
+      font-family: inherit; font-size: .92rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+      transition: background .18s ease, border-color .18s ease;
+    }
+    .pdf-export-btn:hover { background: #bfdbfe; border-color: #60a5fa; }
+    .pdf-export-btn svg { width: 19px; height: 19px; }
+    .submission-receipt { margin-top: 2rem; padding: 1.25rem; border: 2px solid #bfdbfe; border-radius: 14px; background: #f8fafc; }
+    .submission-receipt h3 { margin: 0 0 1rem; color: #1e3a8a; }
+    .receipt-student-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+    .receipt-student-fields label { display: flex; flex-direction: column; gap: .35rem; font-weight: 800; color: #334155; }
+    .receipt-student-fields input { padding: .55rem .7rem; border: 1.5px solid #93c5fd; border-radius: 8px; font: inherit; }
+    .receipt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .65rem; }
+    .receipt-grid > div { padding: .75rem; background: white; border: 1px solid #dbeafe; border-radius: 9px; }
+    .receipt-grid span { display:block; color:#475569; font-size:.82rem; margin-bottom:.25rem; }
+    .receipt-grid strong { color:#1e3a8a; }
+    .receipt-exported { margin: .8rem 0 0; color:#475569; font-size:.85rem; }
+    @media (max-width: 640px) { .receipt-student-fields, .receipt-grid { grid-template-columns: 1fr; } }
+    @media print {
+      @page { margin: 14mm 13mm; }
+      body { background: #fff !important; color: #111827 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      header { break-after: page; page-break-after: always; box-shadow: none !important; }
+      .pdf-export-btn, .task-tags, .slide-tabs, .deck-footer, .action-bar, button { display: none !important; }
+      .container { max-width: none !important; margin: 0 !important; padding: 0 !important; }
+      .task-panel { display: block !important; visibility: visible !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; margin: 0 !important; animation: none !important; }
+      #sec-relatives, #sec-nominal, #results { break-before: page; page-break-before: always; }
+      .panel-banner { break-after: avoid; page-break-after: avoid; }
+      .grammar-deck { background: #eff6ff !important; color: #111827 !important; box-shadow: none !important; border: 1px solid #bfdbfe; }
+      .slide-card, .slide-card.active { display: block !important; visibility: visible !important; animation: none !important; margin-bottom: 1rem; break-inside: auto; page-break-inside: auto; }
+      .slide-card:not(.active) { display: block !important; }
+      .slide-card .slide-header h3, .rule-label, .sub-grammar-heading { color: #1e3a8a !important; }
+      .practice-block, .activity-box, .rule-box, .q-item, .dialogue-card, .cloze-box, .results-cards, .results-table, .submission-receipt { break-inside: avoid; page-break-inside: avoid; }
+      .practice-title, .subtask-heading { break-after: avoid; page-break-after: avoid; }
+      .q-item { display: block !important; }
+      .rw-controls { display: block !important; }
+      .wrong-correction-wrap { display: inline-flex !important; }
+      input, select, textarea { display: none !important; }
+      .print-answer { display: inline !important; font-weight: 700; color: #1e3a8a; border-bottom: 1px solid #94a3b8; padding: 0 3px; }
+      .submission-receipt { margin-top: 1.2rem; }
+      .receipt-student-fields input { display:none !important; }
+      .receipt-student-fields .print-answer { display:inline !important; }
+      .result-card, .rule-box, .q-item, .cloze-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
   </style>
 </head>
 <body>
@@ -963,7 +1010,15 @@
         <h1>Relatives</h1>
         <div class="author">Blanca Climent Domínguez</div>
       </div>
-      <div class="header-progress" aria-label="Overall grammar progress">
+      <button type="button" class="pdf-export-btn" onclick="exportFullPDF()" aria-label="Download PDF">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <span>Download PDF</span>
+      </button>
+            <div class="header-progress" aria-label="Overall grammar progress">
         <div class="header-progress-top">
           <span>Grammar Average:</span>
           <span class="header-progress-score" id="header-average">0.0 / 10 (Provisional)</span>
@@ -972,6 +1027,7 @@
           <div class="progress-fill" id="header-progress-fill"></div>
         </div>
       </div>
+
     </div>
   </header>
 
@@ -1952,6 +2008,20 @@
         </table>
       </div>
       <p class="results-note">Your results are updated whenever you select <strong>Check Answers</strong> in an activity. Resetting an activity updates its section result in this panel.</p>
+      <section class="submission-receipt" id="submission-receipt">
+        <h3>Student Submission Receipt</h3>
+        <div class="receipt-student-fields">
+          <label>Student Full Name <input type="text" id="receipt-student-name" placeholder="Enter your full name"></label>
+          <label>Group / Class <input type="text" id="receipt-student-group" placeholder="Enter your group or class"></label>
+        </div>
+        <div class="receipt-grid">
+          <div><span>Practice 1 — Relative Clauses</span><strong id="receipt-practice-1">Pending</strong></div>
+          <div><span>Practice 2 — Nominal Relative Clauses</span><strong id="receipt-practice-2">Pending</strong></div>
+          <div><span>Overall Average</span><strong id="receipt-average">— / 10</strong></div>
+          <div><span>Status</span><strong id="receipt-status">PROVISIONAL</strong></div>
+        </div>
+        <p class="receipt-exported">Exported: <span id="receipt-exported">—</span></p>
+      </section>
     </div>
   </div>
 
@@ -2275,7 +2345,37 @@
         }
       });
 
+      updateSubmissionReceipt(average, completed.length === PRACTICE_IDS.length, headerStatus);
       syncScorm(average, completed.length === PRACTICE_IDS.length);
+    }
+
+    function updateSubmissionReceipt(average, allDone, statusText) {
+      PRACTICE_IDS.forEach(id => {
+        const el = document.getElementById('receipt-' + id);
+        if (el) el.textContent = Object.prototype.hasOwnProperty.call(taskScores, id) ? `${taskScores[id].toFixed(1)} / 10` : 'Pending';
+      });
+      document.getElementById('receipt-average').textContent = average === null ? '— / 10' : `${average.toFixed(1)} / 10`;
+      document.getElementById('receipt-status').textContent = allDone ? statusText.toUpperCase() : 'PROVISIONAL';
+    }
+
+    function exportFullPDF() {
+      const receiptDate = document.getElementById('receipt-exported');
+      receiptDate.textContent = new Date().toLocaleString();
+      const controls = Array.from(document.querySelectorAll('#sec-relatives input, #sec-relatives select, #sec-nominal input, #sec-nominal select, #submission-receipt input'));
+      const replacements = [];
+      controls.forEach(control => {
+        if (control.type === 'button' || control.type === 'hidden') return;
+        const span = document.createElement('span');
+        span.className = 'print-answer';
+        span.textContent = control.value || '________________';
+        control.insertAdjacentElement('afterend', span);
+        replacements.push({ control, span });
+      });
+      window.addEventListener('afterprint', function cleanup() {
+        replacements.forEach(({span}) => span.remove());
+        window.removeEventListener('afterprint', cleanup);
+      }, { once: true });
+      window.print();
     }
 
     /* Persistence (localStorage + SCORM 1.2 Hook Layer) */

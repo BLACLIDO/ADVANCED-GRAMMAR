@@ -917,6 +917,167 @@
     @media (max-width: 720px) {
       .results-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
+
+    /* PDF download button — blue version */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
+    .btn-pdf-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.2rem;
+      border-radius: 14px;
+      border: 1.5px solid #93c5fd;
+      background: #dbeafe;
+      color: #1e40af;
+      font-family: inherit;
+      font-size: 0.93rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(30, 64, 175, 0.18);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .btn-pdf-download:hover {
+      background: #bfdbfe;
+      border-color: #60a5fa;
+      transform: translateY(-1px);
+    }
+    .btn-pdf-download svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    /* Student submission receipt */
+    .student-receipt-box {
+      margin-top: 1.5rem;
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      border-radius: 14px;
+      padding: 1.2rem 1.35rem;
+    }
+    .student-receipt-box h4 {
+      margin: 0 0 0.85rem;
+      color: #1e3a8a;
+      font-size: 1.05rem;
+      font-weight: 900;
+    }
+    .student-fields-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+    .student-field-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .student-field-group input {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border: 1.5px solid #93c5fd;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: #ffffff;
+    }
+    .receipt-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.65rem 1rem;
+      background: #ffffff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      font-size: 0.88rem;
+    }
+    .receipt-item span {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .receipt-item strong { color: #1e3a8a; font-size: 0.94rem; }
+    .print-only-meta { display: none; }
+    .print-field-value { display: none; }
+
+    html.printing-all-pages .task-panel,
+    html.printing-all-pages .task-panel.active { 
+      display: block !important; visibility: visible !important; opacity: 1 !important;
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 12mm 12mm 14mm 12mm; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      html, body { background: #fff !important; overflow: visible !important; height: auto !important; font-size: 9.5pt; }
+      header { border-radius: 12px !important; padding: 1.15rem 1.35rem !important; break-inside: avoid; page-break-inside: avoid; }
+      header h1 { white-space: normal !important; }
+      .header-actions, .btn-pdf-download, .task-tags, .action-bar, .slide-tabs, .deck-footer,
+      .deck-nav-btns, .rw-controls, button { display: none !important; }
+      .container { max-width: 100% !important; margin: 0.8rem auto 0 !important; padding: 0 !important; }
+      .task-panel, .task-panel.active {
+        display: block !important; visibility: visible !important; opacity: 1 !important;
+        box-shadow: none !important; margin-bottom: 1.25rem !important;
+        padding: 1.15rem !important; overflow: visible !important; max-height: none !important;
+      }
+      .task-panel[data-panel="sec-future"], .task-panel[data-panel="sec-aspect"], .task-panel[data-panel="results"] {
+        break-before: page; page-break-before: always;
+      }
+      .slide-card, .slide-card.active { display: block !important; break-inside: avoid; page-break-inside: avoid; margin-bottom: 0.8rem; }
+      .grammar-deck {
+        break-inside: auto !important; page-break-inside: auto !important;
+        height: auto !important; max-height: none !important; overflow: visible !important;
+      }
+      /* Print every grammar theory slide, not just the slide currently open on screen. */
+      .grammar-deck .slide-card,
+      .grammar-deck .slide-card.active,
+      html.printing-all-pages .grammar-deck .slide-card {
+        display: block !important; visibility: visible !important; opacity: 1 !important;
+        position: static !important; height: auto !important; max-height: none !important;
+        overflow: visible !important; transform: none !important; animation: none !important;
+        break-inside: auto !important; page-break-inside: auto !important;
+        margin: 0 0 1rem 0 !important;
+      }
+      .grammar-deck .rule-grid,
+      .grammar-deck .rule-box,
+      .grammar-deck .slide-header {
+        height: auto !important; max-height: none !important; overflow: visible !important;
+        break-inside: auto !important; page-break-inside: auto !important;
+      }
+      .grammar-deck .slide-tabs, .grammar-deck .deck-footer,
+      .grammar-deck .deck-nav-btns { display: none !important; }
+      select, input, textarea { display: none !important; }
+      .print-field-value {
+        display: inline-block !important; font-weight: 800; color: #1e3a8a;
+        border-bottom: 1px solid #93c5fd; padding: 0 0.2rem; min-width: 2rem;
+      }
+      /* Let each theory section flow directly into its practice; do not push an entire practice block to a new page. */
+      .practice-block {
+        break-inside: auto !important; page-break-inside: auto !important;
+        break-before: auto !important; page-break-before: auto !important;
+      }
+      .q-item, .panel-banner, .student-receipt-box, .receipt-summary-grid, .results-cards, .rule-box {
+        break-inside: avoid; page-break-inside: avoid;
+      }
+      .student-receipt-box { margin-top: 1rem; }
+      .print-only-meta {
+        display: flex !important; justify-content: space-between; align-items: center;
+        background: #eff6ff; border: 1px solid #93c5fd; border-radius: 10px;
+        padding: 0.55rem 0.9rem; margin-bottom: 1rem; font-size: 8.5pt;
+        font-weight: 700; color: #1e3a8a;
+      }
+      h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; }
+    }
+
   </style>
 </head>
 <body>
@@ -927,6 +1088,16 @@
         <div class="badge">Advanced Grammar</div>
         <h1>Tenses</h1>
         <div class="author">Blanca Climent Domínguez</div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn-pdf-download" onclick="exportWorkshopPDF()" title="Download complete grammar worksheet and results as PDF">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Download PDF</span>
+        </button>
       </div>
       <div class="header-progress" aria-label="Overall grammar progress">
         <div class="header-progress-top">
@@ -941,6 +1112,10 @@
   </header>
 
   <div class="container">
+    <div class="print-only-meta">
+      <span>Advanced Grammar — Tenses</span>
+      <span id="pdf-export-date">Exported: —</span>
+    </div>
     <!-- Navigation Tabs -->
     <div class="task-tags" role="tablist" aria-label="Grammar sections">
       <button type="button" class="tag-btn active" data-tab="sec-past" role="tab" aria-selected="true" onclick="openTab('sec-past')">
@@ -1992,6 +2167,27 @@
         </table>
       </div>
       <p class="results-note">Your results are updated whenever you select <strong>Check Answers</strong> in an activity. Resetting an activity updates its section result in this panel.</p>
+
+      <div class="student-receipt-box" id="student-receipt-panel">
+        <h4>📝 Student Submission Receipt</h4>
+        <div class="student-fields-grid">
+          <div class="student-field-group">
+            <label for="student-name-input">Student Full Name</label>
+            <input type="text" id="student-name-input" placeholder="e.g. Ana García López" oninput="updateStudentReceipt()">
+          </div>
+          <div class="student-field-group">
+            <label for="student-group-input">Group / Class (Optional)</label>
+            <input type="text" id="student-group-input" placeholder="e.g. C1.2A - Evening" oninput="updateStudentReceipt()">
+          </div>
+        </div>
+        <div class="receipt-summary-grid">
+          <div class="receipt-item"><span>Student</span><strong id="rec-student-name">Not specified</strong></div>
+          <div class="receipt-item"><span>Group</span><strong id="rec-student-group">—</strong></div>
+          <div class="receipt-item"><span>Practices 1–3</span><strong id="rec-tasks-breakdown">-- / -- / --</strong></div>
+          <div class="receipt-item"><span>Average &amp; Status</span><strong id="rec-avg-status">0.0 / 10 (PROVISIONAL)</strong></div>
+          <div class="receipt-item"><span>Date &amp; Time</span><strong id="rec-timestamp">—</strong></div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -2287,6 +2483,78 @@
       if (!skipSave) saveProgress();
     }
 
+    function updateStudentReceipt() {
+      const completed = PRACTICE_IDS.filter(id => Object.prototype.hasOwnProperty.call(taskScores, id));
+      const average = completed.length
+        ? completed.reduce((total, id) => total + taskScores[id], 0) / completed.length
+        : 0;
+      const statusLabel = completed.length < PRACTICE_IDS.length
+        ? 'PROVISIONAL'
+        : (average >= 6.5 ? 'PASSED' : 'NOT PASSED');
+
+      const studentName = (document.getElementById('student-name-input')?.value || '').trim();
+      const studentGroup = (document.getElementById('student-group-input')?.value || '').trim();
+      const fmt = id => Object.prototype.hasOwnProperty.call(taskScores, id) ? taskScores[id].toFixed(1) : '--';
+
+      document.getElementById('rec-student-name').textContent = studentName || 'Not specified';
+      document.getElementById('rec-student-group').textContent = studentGroup || '—';
+      document.getElementById('rec-tasks-breakdown').textContent = PRACTICE_IDS.map(fmt).join(' / ');
+      document.getElementById('rec-avg-status').textContent = `${average.toFixed(1)} / 10 (${statusLabel})`;
+      document.getElementById('rec-timestamp').textContent = (completed.length > 0 || studentName)
+        ? new Date().toLocaleString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+        : '—';
+    }
+
+    function preparePrintValues() {
+      document.querySelectorAll('.print-field-value').forEach(el => el.remove());
+      document.querySelectorAll('select, input[type="text"], textarea').forEach(control => {
+        const value = control.tagName === 'SELECT'
+          ? (control.selectedOptions[0]?.textContent.trim() || '[unanswered]')
+          : (control.value.trim() || '[blank]');
+        const marker = document.createElement('span');
+        marker.className = 'print-field-value';
+        marker.textContent = value;
+        control.insertAdjacentElement('afterend', marker);
+      });
+      document.querySelectorAll('input[type="radio"]').forEach(radio => {
+        if (!radio.checked) return;
+        const marker = document.createElement('span');
+        marker.className = 'print-field-value';
+        marker.textContent = '✓ ' + (radio.value || 'Selected');
+        radio.insertAdjacentElement('afterend', marker);
+      });
+    }
+
+    function syncPrintReceipt() {
+      updateResults();
+      updateStudentReceipt();
+      preparePrintValues();
+      const dateEl = document.getElementById('pdf-export-date');
+      if (dateEl) {
+        dateEl.textContent = 'Exported: ' + new Date().toLocaleDateString('en-GB', {
+          day: '2-digit', month: 'short', year: 'numeric'
+        });
+      }
+    }
+
+    function cleanupPrintMode() {
+      document.documentElement.classList.remove('printing-all-pages');
+      document.querySelectorAll('.print-field-value').forEach(el => el.remove());
+    }
+
+    function exportWorkshopPDF() {
+      syncPrintReceipt();
+      document.documentElement.classList.add('printing-all-pages');
+      window.addEventListener('afterprint', cleanupPrintMode, { once: true });
+      setTimeout(cleanupPrintMode, 5000);
+      try {
+        window.print();
+      } catch (err) {
+        cleanupPrintMode();
+        alert('Could not open the print/PDF dialog automatically. Use Ctrl+P / Cmd+P and choose "Save as PDF".');
+      }
+    }
+
     function updateResults() {
       const completed = PRACTICE_IDS.filter(id => Object.prototype.hasOwnProperty.call(taskScores, id));
       const pending = PRACTICE_IDS.length - completed.length;
@@ -2338,6 +2606,7 @@
         }
       });
 
+      updateStudentReceipt();
       syncScorm(average, completed.length === PRACTICE_IDS.length);
     }
 

@@ -859,6 +859,63 @@
     @media (max-width: 720px) {
       .results-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
+    .pdf-download-btn {
+      flex: 0 0 auto; display:inline-flex; align-items:center; gap:.5rem;
+      border:1.5px solid #93c5fd; border-radius:14px; padding:.8rem 1.2rem;
+      background:#dbeafe; color:#1e40af; font:inherit; font-size:.93rem;
+      font-weight:800; cursor:pointer; box-shadow:0 4px 14px rgba(30,64,175,.18);
+      transition:all .2s ease; white-space:nowrap;
+    }
+    .pdf-download-btn:hover { background:#bfdbfe; border-color:#60a5fa; transform:translateY(-1px); }
+    .pdf-download-btn svg { width:18px; height:18px; flex-shrink:0; }
+    .submission-receipt { margin-top:2rem; padding:1.5rem; border:2px solid #bfdbfe; border-radius:16px; background:linear-gradient(135deg,#eff6ff,#f8fafc); break-inside:avoid; }
+    .receipt-heading { display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1.2rem; }
+    .receipt-heading h3 { margin:0; color:#1e3a8a; font-size:1.25rem; }
+    .receipt-heading p { margin:.15rem 0 0; color:#64748b; }
+    .receipt-mark { display:grid; place-items:center; width:38px; height:38px; border-radius:50%; background:#dbeafe; color:#1d4ed8; font-weight:900; }
+    .receipt-student-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-bottom:1rem; }
+    .receipt-student-grid label { display:flex; flex-direction:column; gap:.35rem; color:#334155; font-size:.88rem; font-weight:800; }
+    .receipt-student-grid input { width:100%; padding:.65rem .75rem; border:1.5px solid #93c5fd; border-radius:8px; font:inherit; background:#fff; }
+    .receipt-score-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.7rem; }
+    .receipt-score-grid div { padding:.8rem; border:1px solid #bfdbfe; border-radius:10px; background:#fff; }
+    .receipt-score-grid span { display:block; color:#64748b; font-size:.75rem; font-weight:850; text-transform:uppercase; }
+    .receipt-score-grid strong { display:block; margin-top:.3rem; color:#1e3a8a; font-size:1.05rem; }
+    .receipt-footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.7rem; padding-top:.9rem; margin-top:1rem; border-top:1px solid #bfdbfe; color:#475569; font-size:.88rem; }
+    @media print {
+      @page { size:A4; margin:13mm 12mm; }
+      html, body { background:#fff !important; color:#111827 !important; overflow:visible !important; }
+      body { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+      .pdf-download-btn, .task-tags, .slide-tabs, .deck-footer, .action-bar, button, .word-bank { display:none !important; }
+      .container { max-width:none !important; margin:0 !important; padding:0 !important; }
+      .task-panel, .task-panel.active { display:block !important; visibility:visible !important; margin:0 !important; padding:1rem !important; box-shadow:none !important; border-radius:0 !important; animation:none !important; background:#fff !important; }
+      header { box-shadow:none !important; break-after:page !important; page-break-after:always !important; }
+      #sec-modifiers { break-before:auto !important; page-break-before:auto !important; }
+      #sec-so-such, #results { break-before:page !important; page-break-before:always !important; }
+      .grammar-deck { background:#eaf2ff !important; color:#111827 !important; box-shadow:none !important; }
+      .slide-card, .slide-card.active { display:block !important; visibility:visible !important; margin:0 0 .8rem !important; break-inside:avoid-page !important; page-break-inside:avoid !important; animation:none !important; background:#fff !important; border:1px solid #cbd5e1 !important; }
+      .slide-header { break-after:avoid-page !important; page-break-after:avoid !important; }
+      .slide-card .slide-header h3 { color:#1e3a8a !important; }
+      .rule-grid, .rule-box, .practice-block, .activity-box, .q-item { break-inside:avoid-page !important; page-break-inside:avoid !important; }
+      /* Keep each theory slide heading with its explanation; allow practice blocks to flow naturally. */
+      #sec-modifiers .grammar-deck, #sec-modifiers .slide-card,
+      #sec-modifiers .rule-grid, #sec-modifiers .practice-block,
+      #sec-modifiers .activity-box, #sec-so-such .grammar-deck,
+      #sec-so-such .slide-card, #sec-so-such .rule-grid,
+      #sec-so-such .practice-block, #sec-so-such .activity-box {
+        break-inside:auto !important; page-break-inside:auto !important;
+      }
+      .slide-header, .slide-header h3 { break-after:avoid-page !important; page-break-after:avoid !important; }
+      input.print-source, select.print-source, textarea.print-source { display:none !important; }
+      .print-field-value { display:inline !important; font-weight:800; color:#1e3a8a; }
+      .receipt-student-grid input { display:none !important; }
+      .receipt-print-value { display:block !important; min-height:1.7rem; padding:.35rem .5rem; border:1px solid #cbd5e1; border-radius:6px; background:#fff; color:#1e3a8a; }
+      .submission-receipt { margin-top:1rem !important; break-inside:avoid-page !important; }
+      .results-table-wrap { overflow:visible !important; } .results-table { min-width:0 !important; }
+      .tag-btn, .slide-tab { display:none !important; }
+      .panel-banner { break-after:avoid-page; page-break-after:avoid; }
+    }
+    @media screen { .print-field-value, .receipt-print-value { display:none; } }
+
   </style>
 </head>
 <body>
@@ -867,9 +924,17 @@
     <div class="header-inner">
       <div class="header-text">
         <div class="badge">Advanced Grammar</div>
-        <h1>Comparisons &amp; So &amp; Such</h1>
+        <h1>Comparisons &amp;<br>So &amp; Such</h1>
         <div class="author">Blanca Climent Domínguez</div>
       </div>
+      <button type="button" class="pdf-download-btn" onclick="exportFullPDF()" aria-label="Download complete grammar PDF" title="Download complete grammar worksheet and results as PDF">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <span>Download PDF</span>
+      </button>
       <div class="header-progress" aria-label="Overall grammar progress">
         <div class="header-progress-top">
           <span>Grammar Average:</span>
@@ -2042,6 +2107,13 @@
         </table>
       </div>
       <p class="results-note">Your results are updated whenever you select <strong>Check Answers</strong> in an activity. Resetting an activity updates its section result in this panel.</p>
+
+      <div class="submission-receipt" id="submission-receipt">
+        <div class="receipt-heading"><div><h3>Student Submission Receipt</h3><p>Grammar practice results summary</p></div><div class="receipt-mark">✓</div></div>
+        <div class="receipt-student-grid"><label>Student Full Name<input type="text" id="receipt-student-name" placeholder="Enter your full name"></label><label>Group / Class<input type="text" id="receipt-student-group" placeholder="Enter your group or class"></label></div>
+        <div class="receipt-score-grid"><div><span>Practice 1</span><strong id="receipt-score-practice-1">Pending</strong></div><div><span>Practice 2</span><strong id="receipt-score-practice-2">Pending</strong></div><div><span>Average</span><strong id="receipt-average">— / 10</strong></div><div><span>Status</span><strong id="receipt-status">PROVISIONAL</strong></div></div>
+        <div class="receipt-footer"><span>Exported: <strong id="receipt-date">—</strong></span><span>Keep this receipt for your records.</span></div>
+      </div>
     </div>
   </div>
 
@@ -2325,7 +2397,45 @@
         }
       });
 
+      updateSubmissionReceipt(average, headerStatus);
       syncScorm(average, completed.length === PRACTICE_IDS.length);
+    }
+
+    function updateSubmissionReceipt(average, statusText) {
+      PRACTICE_IDS.forEach(id => {
+        const el = document.getElementById('receipt-score-' + id);
+        if (el) el.textContent = Object.prototype.hasOwnProperty.call(taskScores, id) ? `${taskScores[id].toFixed(1)} / 10` : 'Pending';
+      });
+      const avg = document.getElementById('receipt-average');
+      const status = document.getElementById('receipt-status');
+      if (avg) avg.textContent = average === null ? '— / 10' : `${average.toFixed(1)} / 10`;
+      if (status) status.textContent = (statusText || 'Provisional').toUpperCase();
+    }
+
+    function exportFullPDF() {
+      const now = new Date();
+      const dateEl = document.getElementById('receipt-date');
+      if (dateEl) dateEl.textContent = now.toLocaleString(undefined, { year:'numeric', month:'short', day:'2-digit', hour:'2-digit', minute:'2-digit' });
+      document.querySelectorAll('#sec-modifiers input, #sec-modifiers select, #sec-modifiers textarea, #sec-so-such input, #sec-so-such select, #sec-so-such textarea').forEach(field => {
+        if (field.type === 'radio' || field.type === 'checkbox') {
+          if (!field.checked) return;
+          const span = document.createElement('span'); span.className='print-field-value'; span.textContent=field.value || 'Selected';
+          field.insertAdjacentElement('afterend', span); span.dataset.printGenerated='1'; return;
+        }
+        const span = document.createElement('span'); span.className='print-field-value';
+        span.textContent = field.tagName === 'SELECT' ? (field.selectedOptions[0]?.textContent || '—') : (field.value || '—');
+        field.insertAdjacentElement('afterend', span); field.classList.add('print-source'); field.dataset.printGenerated='1';
+      });
+      ['name','group'].forEach(key => {
+        const input=document.getElementById('receipt-student-'+key); if (!input) return;
+        let span=document.getElementById('receipt-print-'+key);
+        if (!span) { span=document.createElement('span'); span.id='receipt-print-'+key; span.className='receipt-print-value'; input.insertAdjacentElement('afterend',span); }
+        span.textContent=input.value || '—';
+      });
+      window.print();
+      setTimeout(() => { document.querySelectorAll('[data-print-generated="1"]').forEach(el => {
+        if (el.classList.contains('print-field-value')) el.remove(); else { el.classList.remove('print-source'); delete el.dataset.printGenerated; }
+      }); }, 1000);
     }
 
     /* Persistence (localStorage + SCORM 1.2 Hook Layer) */
