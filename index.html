@@ -3,53 +3,220 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#6c2bd9">
+<meta name="theme-color" content="#20318a">
 <title>Grammar | Course Index</title>
 <style>
-:root{--ink:#1b1e2b;--muted:#62677a;--line:#eadff0;--pink:#db2777;--purple:#6c2bd9}
+:root {
+  --blue-dark: #151e54;
+  --blue-base: #223596;
+  --blue-vibrant: #3554d4;
+  --blue-light: #4f73f5;
+  --blue-tint: #eef3ff;
+  --blue-tint-hover: #dfe8ff;
+  --blue-sky: #f4f7ff;
+  --ink: #131a45;
+  --muted: #556391;
+  --line: #d9e3fb;
+}
+
 *{box-sizing:border-box}
-body{min-height:100vh;margin:0;padding:42px 20px;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 12% 8%,rgba(236,72,153,.13),transparent 28rem),radial-gradient(circle at 90% 90%,rgba(245,158,11,.13),transparent 26rem),#fff8fc}
+body {
+  min-height:100vh;
+  margin:0;
+  padding:42px 20px;
+  font-family:"Segoe UI",Roboto,Arial,sans-serif;
+  color:var(--ink);
+  background: radial-gradient(circle at 12% 8%, rgba(53, 84, 212, 0.09), transparent 32rem),
+              radial-gradient(circle at 90% 90%, rgba(79, 115, 245, 0.08), transparent 28rem),
+              var(--blue-sky);
+}
 .page{width:min(100%,980px);margin:0 auto}
-.hero{position:relative;overflow:hidden;padding:39px 42px 35px;border-radius:24px;color:#fff;background:linear-gradient(120deg,#6c2bd9 0%,#db2777 55%,#f97316 100%);box-shadow:0 18px 42px rgba(108,43,217,.23)}
-.hero:after{content:"Aa";position:absolute;right:30px;bottom:-43px;color:rgba(255,255,255,.10);font-size:clamp(8rem,22vw,14rem);line-height:1;font-weight:900;pointer-events:none}
-.eyebrow{display:inline-block;margin-bottom:13px;padding:6px 11px;border:1px solid rgba(255,255,255,.32);border-radius:999px;color:#fff4fb;font-size:.75rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
-h1{position:relative;z-index:1;margin:0;font-size:clamp(2rem,5vw,3.15rem);line-height:1.08;letter-spacing:-.045em}
-.intro{position:relative;z-index:1;max-width:560px;margin:13px 0 0;color:#fff1f7;font-size:1.03rem;line-height:1.6}
-.section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:32px 4px 14px}
-.section-heading h2{margin:0;font-size:1.2rem}
-.section-heading span{color:var(--muted);font-size:.88rem}
-.unit-list{display:flex;flex-direction:column;gap:12px}
-.unit-row{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:stretch}
-.box{display:flex;align-items:center;text-decoration:none;border-radius:14px;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
-.box:focus-visible{outline:3px solid #d8b4fe;outline-offset:2px}
-.box:hover{transform:translateY(-2px)}
 
-/* Caja 1: Unidad */
-.box-unit{gap:14px;padding:14px 18px;color:var(--ink);background:#fff;border:1px solid var(--line);box-shadow:0 4px 12px rgba(78,26,168,.05)}
-.box-unit:hover{border-color:#e9a8cc;box-shadow:0 10px 20px rgba(108,43,217,.1)}
-.unit-number{display:grid;flex:0 0 38px;width:38px;height:38px;place-items:center;border-radius:11px;color:#8b1c75;background:linear-gradient(135deg,#fce7f3,#f3e8ff);font-size:.85rem;font-weight:900}
-.unit-name{flex:1;font-size:.98rem;font-weight:750;line-height:1.35}
-.arrow{color:#b18aa8;font-size:1.2rem;transition:transform .16s ease,color .16s ease}
-.box-unit:hover .arrow{transform:translateX(3px);color:var(--pink)}
+.hero {
+  position:relative;
+  overflow:hidden;
+  padding:42px 46px 38px;
+  border-radius:24px;
+  color:#fff;
+  background: linear-gradient(108deg, #182361 0%, #24389e 42%, #3555d6 75%, #4e74f7 100%);
+  box-shadow: 0 16px 36px rgba(24, 35, 97, 0.22);
+}
+.hero:after {
+  content:"Aa";
+  position:absolute;
+  right:35px;
+  bottom:-45px;
+  color:rgba(255,255,255,0.08);
+  font-size:clamp(8rem,22vw,14rem);
+  line-height:1;
+  font-weight:900;
+  pointer-events:none;
+}
+.eyebrow {
+  display:inline-block;
+  margin-bottom:14px;
+  padding:6px 14px;
+  border:1px solid rgba(255,255,255,0.28);
+  border-radius:999px;
+  color:#f2f6ff;
+  font-size:.75rem;
+  font-weight:700;
+  letter-spacing:.11em;
+  text-transform:uppercase;
+  background: rgba(255,255,255,0.07);
+}
+h1 {
+  position:relative;
+  z-index:1;
+  margin:0;
+  font-size:clamp(2rem,5vw,3.15rem);
+  line-height:1.1;
+  letter-spacing:-.03em;
+  font-weight:800;
+}
+.intro {
+  position:relative;
+  z-index:1;
+  max-width:560px;
+  margin:10px 0 0;
+  color:#dfe7ff;
+  font-size:1.05rem;
+  font-weight:400;
+  opacity:0.96;
+}
+.section-heading {
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+  margin:36px 4px 16px;
+}
+.section-heading h2 {
+  margin:0;
+  font-size:1.25rem;
+  color:var(--blue-dark);
+  font-weight:750;
+}
+.section-heading span {
+  color:var(--muted);
+  font-size:.88rem;
+}
+.unit-list {
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.unit-row {
+  display:grid;
+  grid-template-columns:1fr auto auto;
+  gap:10px;
+  align-items:stretch;
+}
+.box {
+  display:flex;
+  align-items:center;
+  text-decoration:none;
+  border-radius:14px;
+  transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease, background .16s ease;
+}
+.box:focus-visible {
+  outline:3px solid var(--blue-light);
+  outline-offset:2px;
+}
+.box:hover {
+  transform:translateY(-2px);
+}
 
-/* Caja 2: Speaking HTML */
-.box-speaking{justify-content:center;padding:14px 20px;color:#fff;font-size:.86rem;font-weight:700;white-space:nowrap;background:linear-gradient(120deg,#6c2bd9,#db2777);box-shadow:0 4px 12px rgba(108,43,217,.18)}
-.box-speaking:hover{box-shadow:0 10px 20px rgba(108,43,217,.26)}
+.box-unit {
+  gap:14px;
+  padding:14px 20px;
+  color:var(--ink);
+  background:#fff;
+  border:1px solid var(--line);
+  box-shadow:0 4px 12px rgba(24, 35, 97, 0.04);
+}
+.box-unit:hover {
+  border-color:var(--blue-light);
+  box-shadow:0 10px 20px rgba(24, 35, 97, 0.10);
+}
+.unit-number {
+  display:grid;
+  flex:0 0 38px;
+  width:38px;
+  height:38px;
+  place-items:center;
+  border-radius:11px;
+  color:var(--blue-vibrant);
+  background:linear-gradient(135deg, var(--blue-tint), #dfe8ff);
+  font-size:.85rem;
+  font-weight:800;
+}
+.unit-name {
+  flex:1;
+  font-size:.98rem;
+  font-weight:700;
+  line-height:1.35;
+}
+.arrow {
+  color:var(--blue-light);
+  font-size:1.2rem;
+  transition:transform .16s ease, color .16s ease;
+}
+.box-unit:hover .arrow {
+  transform:translateX(3px);
+  color:var(--blue-vibrant);
+}
 
-/* Caja 3: PDF */
-.box-pdf{justify-content:center;min-width:86px;padding:14px 18px;color:#6c2bd9;font-size:.86rem;font-weight:700;white-space:nowrap;background:#fdf2f8;border:1px solid #f0c7df;box-shadow:0 4px 12px rgba(78,26,168,.04)}
-.box-pdf:hover{background:#fce7f3;border-color:#e29ec7;box-shadow:0 10px 18px rgba(108,43,217,.08)}
+.box-speaking {
+  justify-content:center;
+  padding:14px 22px;
+  color:#fff;
+  font-size:.86rem;
+  font-weight:700;
+  white-space:nowrap;
+  background:linear-gradient(120deg, var(--blue-base), var(--blue-vibrant));
+  box-shadow:0 4px 12px rgba(24, 35, 97, 0.16);
+}
+.box-speaking:hover {
+  background:linear-gradient(120deg, var(--blue-vibrant), var(--blue-light));
+  box-shadow:0 10px 20px rgba(24, 35, 97, 0.24);
+}
 
-footer{margin-top:30px;color:#a18b9d;text-align:center;font-size:.82rem}
+.box-pdf {
+  justify-content:center;
+  min-width:86px;
+  padding:14px 18px;
+  color:var(--blue-vibrant);
+  font-size:.86rem;
+  font-weight:700;
+  white-space:nowrap;
+  background:var(--blue-tint);
+  border:1px solid #cbd8fb;
+  box-shadow:0 4px 12px rgba(24, 35, 97, 0.03);
+}
+.box-pdf:hover {
+  background:var(--blue-tint-hover);
+  border-color:var(--blue-light);
+  color:var(--blue-dark);
+  box-shadow:0 10px 18px rgba(24, 35, 97, 0.09);
+}
+
+footer {
+  margin-top:40px;
+  color:var(--muted);
+  text-align:center;
+  font-size:.82rem;
+  letter-spacing:0.02em;
+}
 
 @media(max-width:700px){
   .unit-row{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
   .box-unit{grid-column:1 / -1}
-  .box-speaking,.box-pdf{padding:11px 14px}
+  .box-speaking,.box-pdf{padding:12px 14px}
 }
 @media(max-width:620px){
   body{padding:20px 13px}
-  .hero{padding:30px 24px 27px;border-radius:19px}
+  .hero{padding:32px 26px 28px;border-radius:19px}
   .hero:after{right:8px;bottom:-23px}
   .section-heading{margin-top:26px}
 }
