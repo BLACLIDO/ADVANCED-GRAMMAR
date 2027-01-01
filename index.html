@@ -1,261 +1,161 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#172554">
-  <title>Advanced Grammar | Course Index</title>
-  <style>
-    :root {
-      --navy: #172554;
-      --blue: #2563eb;
-      --ink: #172033;
-      --muted: #64748b;
-      --line: #e5eaf2;
-      --surface: #ffffff;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#6c2bd9">
+<title>Grammar | Course Index</title>
+<style>
+:root{--ink:#1b1e2b;--muted:#62677a;--line:#eadff0;--pink:#db2777;--purple:#6c2bd9}
+*{box-sizing:border-box}
+body{min-height:100vh;margin:0;padding:42px 20px;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 12% 8%,rgba(236,72,153,.13),transparent 28rem),radial-gradient(circle at 90% 90%,rgba(245,158,11,.13),transparent 26rem),#fff8fc}
+.page{width:min(100%,980px);margin:0 auto}
+.hero{position:relative;overflow:hidden;padding:39px 42px 35px;border-radius:24px;color:#fff;background:linear-gradient(120deg,#6c2bd9 0%,#db2777 55%,#f97316 100%);box-shadow:0 18px 42px rgba(108,43,217,.23)}
+.hero:after{content:"Aa";position:absolute;right:30px;bottom:-43px;color:rgba(255,255,255,.10);font-size:clamp(8rem,22vw,14rem);line-height:1;font-weight:900;pointer-events:none}
+.eyebrow{display:inline-block;margin-bottom:13px;padding:6px 11px;border:1px solid rgba(255,255,255,.32);border-radius:999px;color:#fff4fb;font-size:.75rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+h1{position:relative;z-index:1;margin:0;font-size:clamp(2rem,5vw,3.15rem);line-height:1.08;letter-spacing:-.045em}
+.intro{position:relative;z-index:1;max-width:560px;margin:13px 0 0;color:#fff1f7;font-size:1.03rem;line-height:1.6}
+.section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:32px 4px 14px}
+.section-heading h2{margin:0;font-size:1.2rem}
+.section-heading span{color:var(--muted);font-size:.88rem}
+.unit-list{display:flex;flex-direction:column;gap:12px}
+.unit-row{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:stretch}
+.box{display:flex;align-items:center;text-decoration:none;border-radius:14px;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.box:focus-visible{outline:3px solid #d8b4fe;outline-offset:2px}
+.box:hover{transform:translateY(-2px)}
 
-    * { box-sizing: border-box; }
+/* Caja 1: Unidad */
+.box-unit{gap:14px;padding:14px 18px;color:var(--ink);background:#fff;border:1px solid var(--line);box-shadow:0 4px 12px rgba(78,26,168,.05)}
+.box-unit:hover{border-color:#e9a8cc;box-shadow:0 10px 20px rgba(108,43,217,.1)}
+.unit-number{display:grid;flex:0 0 38px;width:38px;height:38px;place-items:center;border-radius:11px;color:#8b1c75;background:linear-gradient(135deg,#fce7f3,#f3e8ff);font-size:.85rem;font-weight:900}
+.unit-name{flex:1;font-size:.98rem;font-weight:750;line-height:1.35}
+.arrow{color:#b18aa8;font-size:1.2rem;transition:transform .16s ease,color .16s ease}
+.box-unit:hover .arrow{transform:translateX(3px);color:var(--pink)}
 
-    body {
-      min-height: 100vh;
-      margin: 0;
-      padding: 48px 20px;
-      font-family: Inter, "Segoe UI", Arial, sans-serif;
-      color: var(--ink);
-      background:
-        radial-gradient(circle at 12% 8%, rgba(96, 165, 250, .22), transparent 28rem),
-        radial-gradient(circle at 90% 90%, rgba(129, 140, 248, .18), transparent 26rem),
-        #f3f6fb;
-    }
+/* Caja 2: Speaking HTML */
+.box-speaking{justify-content:center;padding:14px 20px;color:#fff;font-size:.86rem;font-weight:700;white-space:nowrap;background:linear-gradient(120deg,#6c2bd9,#db2777);box-shadow:0 4px 12px rgba(108,43,217,.18)}
+.box-speaking:hover{box-shadow:0 10px 20px rgba(108,43,217,.26)}
 
-    .page {
-      width: min(100%, 900px);
-      margin: 0 auto;
-    }
+/* Caja 3: PDF */
+.box-pdf{justify-content:center;min-width:86px;padding:14px 18px;color:#6c2bd9;font-size:.86rem;font-weight:700;white-space:nowrap;background:#fdf2f8;border:1px solid #f0c7df;box-shadow:0 4px 12px rgba(78,26,168,.04)}
+.box-pdf:hover{background:#fce7f3;border-color:#e29ec7;box-shadow:0 10px 18px rgba(108,43,217,.08)}
 
-    .hero {
-      position: relative;
-      overflow: hidden;
-      padding: 42px 44px 38px;
-      border-radius: 24px;
-      color: #fff;
-      background: linear-gradient(125deg, #172554 0%, #1e40af 58%, #2563eb 100%);
-      box-shadow: 0 18px 45px rgba(30, 64, 175, .20);
-    }
+footer{margin-top:30px;color:#a18b9d;text-align:center;font-size:.82rem}
 
-    .hero::after {
-      content: "Aa";
-      position: absolute;
-      right: 34px;
-      bottom: -42px;
-      color: rgba(255,255,255,.08);
-      font-size: clamp(8rem, 22vw, 15rem);
-      line-height: 1;
-      font-weight: 800;
-      pointer-events: none;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      margin-bottom: 14px;
-      padding: 6px 11px;
-      border: 1px solid rgba(255,255,255,.28);
-      border-radius: 999px;
-      color: #dbeafe;
-      font-size: .75rem;
-      font-weight: 700;
-      letter-spacing: .13em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      position: relative;
-      z-index: 1;
-      margin: 0;
-      font-size: clamp(2rem, 5vw, 3.2rem);
-      line-height: 1.08;
-      letter-spacing: -.045em;
-    }
-
-    .intro {
-      position: relative;
-      z-index: 1;
-      max-width: 520px;
-      margin: 14px 0 0;
-      color: #dbeafe;
-      font-size: 1.05rem;
-      line-height: 1.6;
-    }
-
-    .section-heading {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin: 34px 4px 16px;
-    }
-
-    .section-heading h2 {
-      margin: 0;
-      font-size: 1.1rem;
-      letter-spacing: -.01em;
-    }
-
-    .section-heading span {
-      color: var(--muted);
-      font-size: .88rem;
-    }
-
-    .units {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .unit-card {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      min-height: 88px;
-      padding: 17px 19px;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      color: inherit;
-      text-decoration: none;
-      background: var(--surface);
-      box-shadow: 0 4px 14px rgba(15, 23, 42, .045);
-      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
-    }
-
-    .unit-card:hover {
-      transform: translateY(-3px);
-      border-color: #bfdbfe;
-      box-shadow: 0 12px 24px rgba(30, 64, 175, .11);
-    }
-
-    .unit-card:focus-visible {
-      outline: 3px solid #93c5fd;
-      outline-offset: 3px;
-    }
-
-    .unit-number {
-      display: grid;
-      flex: 0 0 46px;
-      width: 46px;
-      height: 46px;
-      place-items: center;
-      border-radius: 13px;
-      color: #1d4ed8;
-      background: #eff6ff;
-      font-size: .9rem;
-      font-weight: 800;
-    }
-
-    .unit-name {
-      flex: 1;
-      font-size: 1rem;
-      font-weight: 700;
-      line-height: 1.35;
-    }
-
-    .arrow {
-      color: #94a3b8;
-      font-size: 1.35rem;
-      transition: transform .18s ease, color .18s ease;
-    }
-
-    .unit-card:hover .arrow {
-      transform: translateX(4px);
-      color: var(--blue);
-    }
-
-    footer {
-      margin-top: 28px;
-      color: #94a3b8;
-      text-align: center;
-      font-size: .82rem;
-    }
-
-    @media (max-width: 600px) {
-      body { padding: 22px 14px; }
-      .hero { padding: 31px 25px 29px; border-radius: 19px; }
-      .hero::after { right: 8px; bottom: -24px; }
-      .units { grid-template-columns: 1fr; gap: 11px; }
-      .unit-card { min-height: 78px; padding: 14px 16px; }
-      .section-heading { margin-top: 27px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        scroll-behavior: auto !important;
-        transition: none !important;
-      }
-    }
-  </style>
+@media(max-width:700px){
+  .unit-row{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
+  .box-unit{grid-column:1 / -1}
+  .box-speaking,.box-pdf{padding:11px 14px}
+}
+@media(max-width:620px){
+  body{padding:20px 13px}
+  .hero{padding:30px 24px 27px;border-radius:19px}
+  .hero:after{right:8px;bottom:-23px}
+  .section-heading{margin-top:26px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
 </head>
 <body>
-  <main class="page">
-    <header class="hero">
-      <div class="eyebrow">English · Advanced level</div>
-      <h1>Advanced Grammar</h1>
-      <p class="intro">Blanca Climent Domínguez</p>
-    </header>
+<main class="page">
+<header class="hero">
+<div class="eyebrow">English · Advanced level</div>
+<h1>Grammar</h1>
+<p class="intro">Blanca Climent Domínguez</p>
+</header>
+<div class="section-heading"><h2>Course units</h2><span>9 units · Speaking &amp; PDF</span></div>
+<nav class="unit-list" aria-label="Grammar course units">
+  <div class="unit-row">
+    <a class="box box-unit" href="HTML%20GRAMMAR/Unit%201%20Tenses.html" target="_blank" rel="noopener">
+      <span class="unit-number">01</span>
+      <span class="unit-name">Unit 1 Tenses</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="box box-speaking" href="HTML%20GRAMMAR%20Speaking%20Practice/1.%20SPEAKING%20Tenses.html" target="_blank" rel="noopener">Speaking HTML</a>
+    <a class="box box-pdf" href="PDF%20GRAMMAR/1.%20Tenses.pdf" target="_blank" rel="noopener">PDF</a>
+  </div>
 
-    <div class="section-heading">
-      <h2>Course units</h2>
-      <span>9 units</span>
-    </div>
+  <div class="unit-row">
+    <a class="box box-unit" href="HTML%20GRAMMAR/Unit%202%20Modal%20Verbs.html" target="_blank" rel="noopener">
+      <span class="unit-number">02</span>
+      <span class="unit-name">Unit 2 Modal Verbs</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="box box-speaking" href="HTML%20GRAMMAR%20Speaking%20Practice/2.%20SPEAKING%20Modal%20Verbs.html" target="_blank" rel="noopener">Speaking HTML</a>
+    <a class="box box-pdf" href="PDF%20GRAMMAR/2.%20Modal%20Verbs.pdf" target="_blank" rel="noopener">PDF</a>
+  </div>
 
-    <nav class="units" aria-label="Advanced Grammar course units">
-      <a class="unit-card" href="Unit 1 Tenses.html" target="_blank" rel="noopener">
-        <span class="unit-number">01</span>
-        <span class="unit-name">Tenses</span>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
-      <a class="unit-card" href="Unit 2 Modal Verbs.html" target="_blank" rel="noopener">
-        <span class="unit-number">02</span>
-        <span class="unit-name">Modal Verbs</span>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
-      <a class="unit-card" href="Unit 3 Verb Patterns.html" target="_blank" rel="noopener">
-        <span class="unit-number">03</span>
-        <span class="unit-name">Verb Patterns</span>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
-      <a class="unit-card" href="Unit 4 Reported Speech.html" target="_blank" rel="noopener">
-        <span class="unit-number">04</span>
-        <span class="unit-name">Reported Speech</span>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
-      <a class="unit-card" href="Unit 5 Passive Voice.html" target="_blank" rel="noopener">
-        <span class="unit-number">05</span>
-        <span class="unit-name">Passive Voice</span>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
-      <a class="unit-card" href="Unit 6 Comparisons.html" target="_blank" rel="noopener">
-        <span class="unit-number">06</span>
-        <span class="unit-name">Comparisons</span>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
-      <a class="unit-card" href="Unit 7 Conditionals.html" target="_blank" rel="noopener">
-        <span class="unit-number">07</span>
-        <span class="unit-name">Conditionals</span>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
-      <a class="unit-card" href="Unit 8 Relatives.html" target="_blank" rel="noopener">
-        <span class="unit-number">08</span>
-        <span class="unit-name">Relative Clauses</span>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
-      <a class="unit-card" href="Unit 9 Linkers & Discourse markers.html" target="_blank" rel="noopener">
-        <span class="unit-number">09</span>
-        <span class="unit-name">Linkers & Discourse markers</span>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
-    </nav>
+  <div class="unit-row">
+    <a class="box box-unit" href="HTML%20GRAMMAR/Unit%203%20Verb%20Patterns.html" target="_blank" rel="noopener">
+      <span class="unit-number">03</span>
+      <span class="unit-name">Unit 3 Verb Patterns</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="box box-speaking" href="HTML%20GRAMMAR%20Speaking%20Practice/3.%20SPEAKING%20Verb%20Patterns.html" target="_blank" rel="noopener">Speaking HTML</a>
+    <a class="box box-pdf" href="PDF%20GRAMMAR/3.%20Verb%20Patterns.pdf" target="_blank" rel="noopener">PDF</a>
+  </div>
 
-    <footer>Advanced Grammar · Blanca Climent Domínguez · Course index</footer>
-  </main>
+  <div class="unit-row">
+    <a class="box box-unit" href="HTML%20GRAMMAR/Unit%204%20Reported%20Speech.html" target="_blank" rel="noopener">
+      <span class="unit-number">04</span>
+      <span class="unit-name">Unit 4 Reported Speech</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="box box-speaking" href="HTML%20GRAMMAR%20Speaking%20Practice/4.%20SPEAKING%20Reported%20Speech.html" target="_blank" rel="noopener">Speaking HTML</a>
+    <a class="box box-pdf" href="PDF%20GRAMMAR/4.%20Reported%20Speech.pdf" target="_blank" rel="noopener">PDF</a>
+  </div>
+
+  <div class="unit-row">
+    <a class="box box-unit" href="HTML%20GRAMMAR/Unit%205%20Passive%20Voice.html" target="_blank" rel="noopener">
+      <span class="unit-number">05</span>
+      <span class="unit-name">Unit 5 Passive Voice</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="box box-speaking" href="HTML%20GRAMMAR%20Speaking%20Practice/5.%20SPEAKING%20Passive.html" target="_blank" rel="noopener">Speaking HTML</a>
+    <a class="box box-pdf" href="PDF%20GRAMMAR/5.%20Passive.pdf" target="_blank" rel="noopener">PDF</a>
+  </div>
+
+  <div class="unit-row">
+    <a class="box box-unit" href="HTML%20GRAMMAR/Unit%206%20Comparisons.html" target="_blank" rel="noopener">
+      <span class="unit-number">06</span>
+      <span class="unit-name">Unit 6 Comparisons</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="box box-speaking" href="HTML%20GRAMMAR%20Speaking%20Practice/6.%20SPEAKING%20Comparisons.html" target="_blank" rel="noopener">Speaking HTML</a>
+    <a class="box box-pdf" href="PDF%20GRAMMAR/6.%20Comparisons.pdf" target="_blank" rel="noopener">PDF</a>
+  </div>
+
+  <div class="unit-row">
+    <a class="box box-unit" href="HTML%20GRAMMAR/Unit%207%20Conditionals.html" target="_blank" rel="noopener">
+      <span class="unit-number">07</span>
+      <span class="unit-name">Unit 7 Conditionals</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="box box-speaking" href="HTML%20GRAMMAR%20Speaking%20Practice/7.%20SPEAKING%20Conditionals.html" target="_blank" rel="noopener">Speaking HTML</a>
+    <a class="box box-pdf" href="PDF%20GRAMMAR/7.%20Conditionals.pdf" target="_blank" rel="noopener">PDF</a>
+  </div>
+
+  <div class="unit-row">
+    <a class="box box-unit" href="HTML%20GRAMMAR/Unit%208%20Relatives.html" target="_blank" rel="noopener">
+      <span class="unit-number">08</span>
+      <span class="unit-name">Unit 8 Relatives</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="box box-speaking" href="HTML%20GRAMMAR%20Speaking%20Practice/8.%20SPEAKING%20Relatives.html" target="_blank" rel="noopener">Speaking HTML</a>
+    <a class="box box-pdf" href="PDF%20GRAMMAR/8.%20Relatives.pdf" target="_blank" rel="noopener">PDF</a>
+  </div>
+
+  <div class="unit-row">
+    <a class="box box-unit" href="HTML%20GRAMMAR/Unit%209%20Linkers%20%26%20Discourse%20Markers.html" target="_blank" rel="noopener">
+      <span class="unit-number">09</span>
+      <span class="unit-name">Unit 9 Linkers &amp; Discourse Markers</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="box box-speaking" href="HTML%20GRAMMAR%20Speaking%20Practice/9.%20SPEAKING%20Clauses.html" target="_blank" rel="noopener">Speaking HTML</a>
+    <a class="box box-pdf" href="PDF%20GRAMMAR/9.%20Linkers%20%26%20Discourse%20Markers.pdf" target="_blank" rel="noopener">PDF</a>
+  </div>
+</nav>
+<footer>Grammar · Blanca Climent Domínguez · Course index</footer>
+</main>
 </body>
 </html>
